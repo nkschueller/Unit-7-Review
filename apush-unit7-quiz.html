@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APUSH Unit 7 Review Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .unit-info {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: #2a5298;
+            height: 8px;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: #4CAF50;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 18px;
+            color: #1e3c72;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .stimulus-box {
+            background: #f8f9fa;
+            border-left: 4px solid #1e3c72;
+            padding: 20px;
+            margin-bottom: 30px;
+            font-size: 15px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .stimulus-source {
+            margin-top: 15px;
+            font-style: normal;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .question-number {
+            color: #1e3c72;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .answer-btn {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 18px 20px;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Georgia', serif;
+            line-height: 1.5;
+        }
+
+        .answer-btn:hover:not(.disabled) {
+            background: #f8f9fa;
+            border-color: #1e3c72;
+            transform: translateX(3px);
+        }
+
+        .answer-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            font-weight: 600;
+        }
+
+        .answer-btn.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .answer-btn.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .answer-letter {
+            font-weight: 700;
+            margin-right: 12px;
+            color: #1e3c72;
+        }
+
+        .explanation {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+            display: none;
+            line-height: 1.7;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .next-btn {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s ease;
+            display: none;
+            font-family: 'Georgia', serif;
+        }
+
+        .next-btn:hover {
+            background: #2a5298;
+        }
+
+        .next-btn.show {
+            display: block;
+        }
+
+        .final-results {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .final-results.show {
+            display: block;
+        }
+
+        .final-score {
+            font-size: 56px;
+            color: #1e3c72;
+            font-weight: 700;
+            margin: 30px 0;
+        }
+
+        .percentage {
+            font-size: 32px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .result-message {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .restart-btn {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .restart-btn:hover {
+            background: #2a5298;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AP US History Review Quiz</h1>
+            <div class="unit-info">Unit 7: 1890-1945</div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <div class="content" id="quiz-content">
+            <div class="score-display">
+                Question <span id="current-q">1</span> of <span id="total-q">15</span> | 
+                Score: <span id="score">0</span> / <span id="answered">0</span>
+            </div>
+
+            <div class="stimulus-box" id="stimulus"></div>
+
+            <div class="question-number" id="question-number"></div>
+            <div class="question-text" id="question-text"></div>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="explanation" id="explanation"></div>
+
+            <button class="next-btn" id="next-btn">Next Question</button>
+        </div>
+
+        <div class="final-results" id="final-results">
+            <h2>Quiz Complete!</h2>
+            <div class="final-score" id="final-score"></div>
+            <div class="percentage" id="percentage"></div>
+            <div class="result-message" id="result-message"></div>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // Stimulus 1: Turner's Frontier Thesis
+            {
+                stimulus: "The peculiarity of American institutions is the fact that they have been compelled to adapt themselves to the changes of an expanding people... American development has exhibited not merely advance along a single line, but a return to primitive conditions on a continually advancing frontier line... The frontier is the line of most rapid and effective Americanization... The wilderness masters the colonist... Little by little he transforms the wilderness, but the outcome is not the old Europe... The fact is, that here is a new product that is American.",
+                source: "Frederick Jackson Turner, 'The Significance of the Frontier in American History,' 1893",
+                questions: [
+                    {
+                        question: "Which of the following historical developments most directly shaped Turner's argument about American identity?",
+                        answers: [
+                            "The acquisition of overseas territories following the Spanish-American War",
+                            "The closing of the western frontier as announced by the 1890 census",
+                            "The influx of new immigrants from Southern and Eastern Europe",
+                            "The growth of industrial cities in the Northeast and Midwest"
+                        ],
+                        correct: 1,
+                        explanation: "Turner delivered this thesis in 1893, directly responding to the 1890 census declaration that the frontier line no longer existed. This closing of the frontier prompted Turner to analyze what role it had played in shaping American character and institutions. The Spanish-American War (1898) came after this speech, making option A incorrect."
+                    },
+                    {
+                        question: "Turner's thesis most directly contradicted which of the following perspectives on American development?",
+                        answers: [
+                            "That American democracy derived primarily from European, particularly English, political traditions",
+                            "That westward expansion resulted primarily from economic opportunities in manufacturing",
+                            "That the frontier experience had minimal impact on Native American populations",
+                            "That American identity was shaped primarily by urban industrial development"
+                        ],
+                        correct: 0,
+                        explanation: "Turner explicitly argued that American institutions were NOT simply transplanted European models but were transformed by the frontier experience into 'a new product that is American.' This directly challenged the prevailing view that American democracy was essentially inherited from English political traditions. Turner emphasized the frontier's role in creating something distinctly American."
+                    },
+                    {
+                        question: "The ideas expressed in the excerpt most directly contributed to which of the following in the 1890s?",
+                        answers: [
+                            "Increased support for immigration restriction from Asia and Southern Europe",
+                            "Growing interest in overseas expansion and imperialism",
+                            "The development of progressive reform movements in urban areas",
+                            "Increased federal regulation of interstate commerce"
+                        ],
+                        correct: 1,
+                        explanation: "With the frontier closed and Turner emphasizing its importance to American vitality, many Americans looked overseas for new frontiers. This helped justify American imperialism in the 1890s, including the annexation of Hawaii (1898) and the acquisition of the Philippines, Puerto Rico, and Guam after the Spanish-American War. The anxiety about a closed frontier contributed to arguments that America needed new frontiers to maintain its character and prosperity."
+                    }
+                ]
+            },
+
+            // Stimulus 2: Booker T. Washington vs W.E.B. Du Bois
+            {
+                stimulus: "The wisest among my race understand that the agitation of questions of social equality is the extremest folly, and that progress in the enjoyment of all the privileges that will come to us must be the result of severe and constant struggle rather than of artificial forcing... It is at the bottom of life we must begin, and not at the top. Nor should we permit our grievances to overshadow our opportunities.",
+                source: "Booker T. Washington, Atlanta Compromise Address, 1895",
+                questions: [
+                    {
+                        question: "Washington's approach in this speech can best be understood in the context of which of the following?",
+                        answers: [
+                            "The recent passage of the 15th Amendment guaranteeing voting rights",
+                            "The Supreme Court's validation of 'separate but equal' doctrine and the rise of Jim Crow laws",
+                            "The success of Radical Reconstruction in securing civil rights for African Americans",
+                            "Growing federal enforcement of the 14th Amendment in Southern states"
+                        ],
+                        correct: 1,
+                        explanation: "Washington spoke in 1895, just one year before Plessy v. Ferguson (1896) would constitutionally validate segregation. This was the height of Jim Crow, with African Americans facing systematic disenfranchisement, violence, and segregation. Washington's accommodationist approach must be understood as a strategic response to this hostile environment where direct confrontation often led to violence and where federal support for Black civil rights had essentially ended."
+                    },
+                    {
+                        question: "Which of the following groups would have been most likely to oppose Washington's strategy as outlined in this excerpt?",
+                        answers: [
+                            "Southern white Democrats seeking to maintain racial hierarchies",
+                            "Northern industrialists looking for trained Black workers",
+                            "Black intellectuals advocating for immediate civil and political equality",
+                            "White philanthropists supporting vocational education"
+                        ],
+                        correct: 2,
+                        explanation: "W.E.B. Du Bois and other Black intellectuals in the Niagara Movement (1905) and later NAACP (1909) explicitly rejected Washington's accommodationist approach. They argued that accepting social inequality and focusing solely on economic advancement would perpetuate second-class citizenship. Du Bois advocated for the 'Talented Tenth' to lead in demanding full political and civil rights immediately, not gradually earning them through economic success."
+                    },
+                    {
+                        question: "Washington's emphasis on vocational training and economic self-sufficiency most directly reflected which broader development of the period?",
+                        answers: [
+                            "The agrarian populist movement's challenge to industrial capitalism",
+                            "The progressive movement's emphasis on efficiency and practical education",
+                            "The social gospel movement's focus on spiritual rather than material advancement",
+                            "The settlement house movement's approach to immigrant assimilation"
+                        ],
+                        correct: 1,
+                        explanation: "Washington's approach aligned with Progressive Era emphasis on practical, vocational education and efficiency. His Tuskegee Institute focused on industrial and agricultural training, reflecting broader progressive educational reforms that emphasized practical skills over classical liberal arts education. This approach appealed to both progressive reformers and those who wanted to limit Black advancement to manual labor, creating a complex and problematic alliance."
+                    }
+                ]
+            },
+
+            // Stimulus 3: WWI Propaganda
+            {
+                stimulus: "I wish we could have conscription of wealth as well as conscription of men... Why not conscript wealth as well as life?... Are we going to be pikers when it comes to raising money?... This is the people's war, and the people are willing to pay for it. But they want to know that everybody is bearing his fair share of the burden.",
+                source: "Senator Robert La Follette, speech opposing U.S. entry into World War I, 1917",
+                questions: [
+                    {
+                        question: "La Follette's argument most directly challenged which of the following aspects of American participation in World War I?",
+                        answers: [
+                            "The government's reliance on volunteer military service rather than a draft",
+                            "The unequal distribution of war's economic costs between wealthy industrialists and ordinary citizens",
+                            "The Wilson administration's stated goals of making the world safe for democracy",
+                            "The effectiveness of the Committee on Public Information's propaganda campaigns"
+                        ],
+                        correct: 1,
+                        explanation: "La Follette explicitly criticized the inequity of drafting men for military service (conscription of men) while allowing the wealthy to profit from war industries without similar sacrifice. He argued for 'conscription of wealth' through heavy taxation of war profits, challenging the progressive ideal that war burdens should be shared equally. His critique highlighted how ordinary Americans sacrificed lives while industrialists made fortunes."
+                    },
+                    {
+                        question: "Opposition to La Follette's antiwar stance, as expressed in this excerpt, most directly contributed to which of the following?",
+                        answers: [
+                            "Passage of the Espionage and Sedition Acts restricting criticism of the war",
+                            "The creation of the War Industries Board to coordinate production",
+                            "Implementation of the Selective Service Act establishing the military draft",
+                            "Formation of the American Expeditionary Forces under General Pershing"
+                        ],
+                        correct: 0,
+                        explanation: "La Follette's antiwar speech and similar dissent led to the Espionage Act (1917) and Sedition Act (1918), which criminalized interference with the war effort and criticism of the government. These acts were used to suppress antiwar voices, imprison socialists like Eugene Debs, and prosecute thousands for opposing the war. The government viewed dissent like La Follette's as dangerous to war mobilization and national unity."
+                    },
+                    {
+                        question: "La Follette's concerns about economic inequality during wartime best exemplify continuity with which of the following earlier movements?",
+                        answers: [
+                            "The abolitionist movement's emphasis on moral reform",
+                            "The Populist movement's critique of concentrated wealth and power",
+                            "The temperance movement's focus on social behavior",
+                            "The women's suffrage movement's demand for political rights"
+                        ],
+                        correct: 1,
+                        explanation: "La Follette's critique of wealthy interests profiting while common people sacrificed directly continued Populist themes from the 1890s. Like the Populists, he challenged concentrated economic power and advocated for policies that would redistribute wealth more equitably. His call for progressive taxation of war profits echoed Populist demands for graduated income taxes and government intervention to check the power of wealthy elites."
+                    }
+                ]
+            },
+
+            // Stimulus 4: The Great Migration
+            {
+                stimulus: "The table below shows the Black population in selected Northern cities:\n\nCity          | 1910      | 1920\nChicago      | 44,103    | 109,458\nDetroit      | 5,741     | 40,838\nNew York     | 91,709    | 152,467\nPhiladelphia | 84,459    | 134,229\nCleveland    | 8,448     | 34,451",
+                source: "U.S. Census Data, 1910-1920",
+                questions: [
+                    {
+                        question: "The demographic shifts shown in the table were most directly caused by which combination of factors?",
+                        answers: [
+                            "Federal legislation guaranteeing equal employment opportunities and desegregation of Northern cities",
+                            "The boll weevil's devastation of cotton crops and increased demand for industrial labor during World War I",
+                            "The mechanization of Southern agriculture and the implementation of New Deal programs",
+                            "The passage of immigration restriction laws and the closing of the western frontier"
+                        ],
+                        correct: 1,
+                        explanation: "The Great Migration during the 1910s was driven by push factors (boll weevil destroying cotton crops, Jim Crow oppression, racial violence in the South) and pull factors (industrial jobs in Northern cities due to WWI cutting off European immigration and creating labor demand). The combination of agricultural crisis in the South and wartime industrial expansion in the North created the conditions for mass migration."
+                    },
+                    {
+                        question: "The changes reflected in the data most directly contributed to which of the following developments in the 1920s?",
+                        answers: [
+                            "The emergence of the Harlem Renaissance and new forms of Black cultural expression",
+                            "The passage of federal anti-lynching legislation",
+                            "The integration of professional sports and entertainment industries",
+                            "The desegregation of Northern public schools"
+                        ],
+                        correct: 0,
+                        explanation: "The massive influx of Black Americans into Northern cities, particularly New York (Harlem), created concentrated communities that fostered the Harlem Renaissance of the 1920s. This cultural flowering produced writers like Langston Hughes and Zora Neale Hurston, musicians like Duke Ellington, and a broader 'New Negro' movement asserting Black cultural identity and demanding civil rights. The concentration of Black populations in urban areas provided the critical mass for this cultural movement."
+                    },
+                    {
+                        question: "Which of the following best explains a significant limitation of the opportunities available to the migrants represented in the data?",
+                        answers: [
+                            "Most Northern factories refused to hire Black workers regardless of skill level",
+                            "Northern cities enforced residential segregation and restricted Black workers to the lowest-paying industrial jobs",
+                            "Federal immigration quotas limited the number of Black workers who could migrate North",
+                            "Labor unions successfully integrated Black workers into skilled craft positions"
+                        ],
+                        correct: 1,
+                        explanation: "While Northern cities offered more opportunities than the Jim Crow South, Black migrants faced significant discrimination. Residential segregation (often enforced through restrictive covenants) confined Black families to overcrowded neighborhoods. In employment, Black workers were largely restricted to the most dangerous, lowest-paying industrial jobs. Unions often excluded Black workers or relegated them to separate, inferior locals. This created a pattern of Northern de facto segregation that differed from but paralleled Southern de jure segregation."
+                    }
+                ]
+            },
+
+            // Stimulus 5: The New Deal
+            {
+                stimulus: "The test of our progress is not whether we add more to the abundance of those who have much; it is whether we provide enough for those who have too little... I see one-third of a nation ill-housed, ill-clad, ill-nourished... The test of our progress is not whether we add to the abundance of those who have much but whether we provide enough for those who have little.",
+                source: "Franklin D. Roosevelt, Second Inaugural Address, 1937",
+                questions: [
+                    {
+                        question: "Roosevelt's emphasis in this excerpt most directly represented a departure from which earlier approach to economic downturns?",
+                        answers: [
+                            "Theodore Roosevelt's Square Deal programs regulating big business",
+                            "Woodrow Wilson's New Freedom policies promoting competition",
+                            "Herbert Hoover's belief that direct federal relief would undermine individual initiative",
+                            "Progressive Era reforms focused on political corruption and efficiency"
+                        ],
+                        correct: 2,
+                        explanation: "FDR's call for the federal government to 'provide enough for those who have too little' directly contradicted Hoover's approach during the early Depression. Hoover believed direct federal relief would create dependency and undermine American individualism. He relied on voluntary cooperation and limited government intervention. FDR's New Deal fundamentally rejected this, arguing the federal government had a responsibility to provide direct relief and employment to struggling Americans."
+                    },
+                    {
+                        question: "Which of the following New Deal programs best exemplified the approach Roosevelt advocated in this excerpt?",
+                        answers: [
+                            "The National Industrial Recovery Act establishing industry codes",
+                            "The Social Security Act providing old-age pensions and unemployment insurance",
+                            "The Agricultural Adjustment Act paying farmers to reduce production",
+                            "The Glass-Steagall Act regulating banking practices"
+                        ],
+                        correct: 1,
+                        explanation: "The Social Security Act (1935) most directly addressed Roosevelt's concern about providing for 'those who have too little' by creating a permanent safety net. It established old-age pensions, unemployment insurance, and aid to dependent children and the disabled. This represented a fundamental shift in the federal government's role, accepting responsibility for citizens' economic security. Unlike temporary relief programs, Social Security created an ongoing federal commitment to prevent poverty."
+                    },
+                    {
+                        question: "Roosevelt's vision as expressed in this excerpt faced the most significant challenge from which of the following?",
+                        answers: [
+                            "The Supreme Court's invalidation of key New Deal programs as unconstitutional",
+                            "Congressional opposition from progressive Republicans seeking more radical reforms",
+                            "Popular protests demanding immediate implementation of socialist policies",
+                            "State governments refusing to cooperate with federal relief programs"
+                        ],
+                        correct: 0,
+                        explanation: "The Supreme Court struck down several major New Deal programs (including the NRA and original AAA) as unconstitutional overreaches of federal power. This led to FDR's controversial 1937 court-packing plan (proposed after this inaugural address) to add justices sympathetic to the New Deal. The Court's resistance represented the most significant institutional obstacle to Roosevelt's expanded vision of federal responsibility, though the Court eventually shifted its position after 1937."
+                    }
+                ]
+            }
+        ];
+
+        let currentStimulus = 0;
+        let currentQuestion = 0;
+        let totalQuestions = 0;
+        let absoluteQuestionNumber = 0;
+        let score = 0;
+        let answered = 0;
+
+        // Calculate total questions
+        quizData.forEach(stimulus => {
+            totalQuestions += stimulus.questions.length;
+        });
+
+        const elements = {
+            stimulus: document.getElementById('stimulus'),
+            questionNumber: document.getElementById('question-number'),
+            questionText: document.getElementById('question-text'),
+            answers: document.getElementById('answers'),
+            explanation: document.getElementById('explanation'),
+            nextBtn: document.getElementById('next-btn'),
+            progress: document.getElementById('progress'),
+            currentQ: document.getElementById('current-q'),
+            totalQ: document.getElementById('total-q'),
+            scoreDisplay: document.getElementById('score'),
+            answeredDisplay: document.getElementById('answered'),
+            quizContent: document.getElementById('quiz-content'),
+            finalResults: document.getElementById('final-results'),
+            finalScore: document.getElementById('final-score'),
+            percentage: document.getElementById('percentage'),
+            resultMessage: document.getElementById('result-message'),
+            restartBtn: document.getElementById('restart-btn')
+        };
+
+        function loadQuestion() {
+            const stimulus = quizData[currentStimulus];
+            const question = stimulus.questions[currentQuestion];
+
+            // Update stimulus (only when starting a new stimulus set)
+            if (currentQuestion === 0) {
+                elements.stimulus.innerHTML = `"${stimulus.stimulus}"<div class="stimulus-source">— ${stimulus.source}</div>`;
+            }
+
+            // Update question
+            absoluteQuestionNumber++;
+            elements.questionNumber.textContent = `Question ${absoluteQuestionNumber} of ${totalQuestions}`;
+            elements.questionText.textContent = question.question;
+            elements.currentQ.textContent = absoluteQuestionNumber;
+            elements.totalQ.textContent = totalQuestions;
+
+            // Create answer buttons
+            elements.answers.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            question.answers.forEach((answer, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.innerHTML = `<span class="answer-letter">${letters[index]}.</span>${answer}`;
+                btn.onclick = () => selectAnswer(index);
+                elements.answers.appendChild(btn);
+            });
+
+            // Reset feedback and button
+            elements.explanation.classList.remove('show');
+            elements.nextBtn.classList.remove('show');
+
+            // Update progress bar
+            const progress = (absoluteQuestionNumber / totalQuestions) * 100;
+            elements.progress.style.width = progress + '%';
+        }
+
+        function selectAnswer(selectedIndex) {
+            const stimulus = quizData[currentStimulus];
+            const question = stimulus.questions[currentQuestion];
+            const buttons = elements.answers.querySelectorAll('.answer-btn');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            // Disable all buttons
+            buttons.forEach(btn => btn.classList.add('disabled'));
+
+            // Mark correct and incorrect
+            buttons[question.correct].classList.add('correct');
+            if (selectedIndex !== question.correct) {
+                buttons[selectedIndex].classList.add('incorrect');
+            }
+
+            // Update score
+            answered++;
+            if (selectedIndex === question.correct) {
+                score++;
+            }
+            elements.scoreDisplay.textContent = score;
+            elements.answeredDisplay.textContent = answered;
+
+            // Show explanation
+            const isCorrect = selectedIndex === question.correct;
+            elements.explanation.innerHTML = `
+                <div class="explanation-title">${isCorrect ? '✓ Correct!' : '✗ Incorrect - The answer is ' + letters[question.correct]}</div>
+                ${question.explanation}
+            `;
+            elements.explanation.classList.add('show');
+
+            // Show next button or finish
+            if (absoluteQuestionNumber < totalQuestions) {
+                elements.nextBtn.classList.add('show');
+            } else {
+                setTimeout(showResults, 2000);
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            // Check if we need to move to next stimulus
+            if (currentQuestion >= quizData[currentStimulus].questions.length) {
+                currentStimulus++;
+                currentQuestion = 0;
+            }
+
+            loadQuestion();
+        }
+
+        function showResults() {
+            elements.quizContent.style.display = 'none';
+            elements.finalResults.classList.add('show');
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            elements.finalScore.textContent = `${score} / ${totalQuestions}`;
+            elements.percentage.textContent = `${percentage}%`;
+
+            let message = '';
+            if (percentage >= 90) {
+                message = 'Outstanding! You have excellent mastery of Unit 7 content and skills.';
+            } else if (percentage >= 80) {
+                message = 'Very good! You demonstrate strong understanding of this period.';
+            } else if (percentage >= 70) {
+                message = 'Good work! Review the explanations for questions you missed.';
+            } else if (percentage >= 60) {
+                message = 'You\'re on your way. Focus on analyzing sources more carefully and reviewing key themes.';
+            } else {
+                message = 'Keep studying! Review your notes and try the quiz again after more preparation.';
+            }
+            elements.resultMessage.textContent = message;
+        }
+
+        function restartQuiz() {
+            currentStimulus = 0;
+            currentQuestion = 0;
+            absoluteQuestionNumber = 0;
+            score = 0;
+            answered = 0;
+            elements.scoreDisplay.textContent = score;
+            elements.answeredDisplay.textContent = answered;
+            elements.quizContent.style.display = 'block';
+            elements.finalResults.classList.remove('show');
+            loadQuestion();
+        }
+
+        elements.nextBtn.addEventListener('click', nextQuestion);
+        elements.restartBtn.addEventListener('click', restartQuiz);
+
+        // Initialize
+        loadQuestion();
+    </script>
+</body>
+</html>
